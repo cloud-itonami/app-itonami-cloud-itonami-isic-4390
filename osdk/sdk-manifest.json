@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-439-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4390",
+  "ontologySha256": "98a199b68ab6f1fa7f633bcbb28aed1b2588cd78a9fb8b90519b9029094af618",
+  "ontologyMetadataSha256": "0c8c6911fea2fd7f8ba62cc472b0a5ee403f6408dc5353edeffd2b05a4c27ac7",
+  "sdkTreeSha256": "9983d8569da6d63f6d11eb4eb18fcac28e9cde0da7ea6c926a537d9171c3d1e1",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0e5c7d8dcb4248f35be8717d6a891a3d7ae1484f8d9ebfdb14010d97cfecc367"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "613222c9312b4121f8d8d4f4859d23d44ccbffe1b854b15d43b3dd67441c9f1b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "488e579503a21787883fb7bb16bd1fcc18c216723ac3c8c3ab7ee5b4e61a3af2"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateGovernorGate.ts",
+      "sha256": "8f1e2d2f68c6da93763e03f1f5010cd23cb92a6287979ca9ae91c4f6ce4c0b93"
+    },
+    {
+      "path": "sdk/ontology/actions/flagWaterproofingStructuralConcern.ts",
+      "sha256": "7f0cbb6605cc3428b7bb9f411f1683fe99dc260e69d14a80b387cd93fa91797c"
+    },
+    {
+      "path": "sdk/ontology/actions/logScaffoldInspection.ts",
+      "sha256": "5326eac02f846d9f15706cd2ffd9c158a385c0ea70b659a328d4640a993ed09c"
+    },
+    {
+      "path": "sdk/ontology/actions/recordPileDrivingVibration.ts",
+      "sha256": "662a3c7fbd04cc514b6a1a0dfa5cdd92330beed5e09b3e5f71f9b151096829d2"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSpecializedTradeProject.ts",
+      "sha256": "081c0f8fe41645d0990a98206adb7e8ef099b3da63498c8e83bb006180e91e20"
+    },
+    {
+      "path": "sdk/ontology/actions/submitTradeAdvisorProposal.ts",
+      "sha256": "d61161457ac6c29b29b133a0d71064d1d91b24dca0e147ca54f380cfd81040ed"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "dfdcec2674cba64a36cfc369131cc010bc34c06d5cdd8a74e2e3d7ce97f9f827"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "41ba209a11a9dddb95061b3595a58459d502f809efb71e3ef9a8405acd05264a"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGate.ts",
+      "sha256": "1af447c783c2ae34a8b1e0148a858f5ea0db8dedf054e0d099a32987a5b1ddcb"
+    },
+    {
+      "path": "sdk/ontology/objects/PileDrivingRecord.ts",
+      "sha256": "72c29bd41c8e68ff08b54585c8640fffe3620f6815945e862dab55012057c65f"
+    },
+    {
+      "path": "sdk/ontology/objects/ScaffoldInspection.ts",
+      "sha256": "4c98124ef8a424314ef48682f52cf9cdd71bc2db5c6590137c78b6ae4b954a3f"
+    },
+    {
+      "path": "sdk/ontology/objects/SpecializedTradeProject.ts",
+      "sha256": "7e074eca1646ebddb4675f02f50dd2644ac9db889602290de122a072671735e5"
+    },
+    {
+      "path": "sdk/ontology/objects/TradeAdvisorProposal.ts",
+      "sha256": "bda765074ffa4773de0a7be7e44e5bd2d306c24ae055217d765569a5ca9986aa"
+    },
+    {
+      "path": "sdk/ontology/objects/WaterproofingApplication.ts",
+      "sha256": "6648c9ef03b07ab10b812cc3589f0018909ea95959ca6188737ac58d69be00f3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

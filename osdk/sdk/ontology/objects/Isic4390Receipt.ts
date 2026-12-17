@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SpecializedTradeProject } from './SpecializedTradeProject.js';
+import type { Isic4390SchemeEntry } from './Isic4390SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PileDrivingRecord {
+export namespace Isic4390Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'drivingDate'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'maxVibrationMmPerSec'
-    | 'neighboringStructureId'
-    | 'occupantDisturbanceReported'
-    | 'pileCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vibrationExceededThreshold';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentProject: $SingleLinkAccessor<SpecializedTradeProject>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4390SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +52,9 @@ export namespace PileDrivingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DrivingDate'
-     */
-    readonly drivingDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,27 +70,39 @@ export namespace PileDrivingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MaxVibrationMmPerSec'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxVibrationMmPerSec: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NeighboringStructureId'
+     *   display name: 'ReceiptId'
      */
-    readonly neighboringStructureId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OccupantDisturbanceReported'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly occupantDisturbanceReported: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PileCount'
+     *   display name: 'RootCid'
      */
-    readonly pileCount: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace PileDrivingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'VibrationExceededThreshold'
+     *   display name: 'VerifiedAt'
      */
-    readonly vibrationExceededThreshold: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PileDrivingRecord, PileDrivingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4390Receipt, Isic4390Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PileDrivingRecord.Props = keyof PileDrivingRecord.Props,
-  > = $Osdk.Instance<PileDrivingRecord, OPTIONS, K>;
+    K extends keyof Isic4390Receipt.Props = keyof Isic4390Receipt.Props,
+  > = $Osdk.Instance<Isic4390Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PileDrivingRecord.Props = keyof PileDrivingRecord.Props,
+    K extends keyof Isic4390Receipt.Props = keyof Isic4390Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PileDrivingRecord extends $ObjectTypeDefinition {
+export interface Isic4390Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PileDrivingRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4390Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PileDrivingRecord.ObjectSet;
-    props: PileDrivingRecord.Props;
-    linksType: PileDrivingRecord.Links;
-    strictProps: PileDrivingRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PileDrivingRecord';
-    description: 'Record of foundation-piling work including ground-borne vibration measurements and neighboring-structure impact assessments.';
-    displayName: 'Pile Driving Record';
+    objectSet: Isic4390Receipt.ObjectSet;
+    props: Isic4390Receipt.Props;
+    linksType: Isic4390Receipt.Links;
+    strictProps: Isic4390Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4390Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4390.';
+    displayName: 'ISIC-4390 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface PileDrivingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentProject: $ObjectMetadata.Link<SpecializedTradeProject, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic4390SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +187,9 @@ export interface PileDrivingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DrivingDate'
-       */
-      drivingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,27 +205,39 @@ export interface PileDrivingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxVibrationMmPerSec'
+       *   display name: 'OntologyVerificationState'
        */
-      maxVibrationMmPerSec: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NeighboringStructureId'
+       *   display name: 'ReceiptId'
        */
-      neighboringStructureId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccupantDisturbanceReported'
+       *   display name: 'RepositoryAnchorId'
        */
-      occupantDisturbanceReported: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PileCount'
+       *   display name: 'RootCid'
        */
-      pileCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface PileDrivingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VibrationExceededThreshold'
+       *   display name: 'VerifiedAt'
        */
-      vibrationExceededThreshold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PileDrivingRecord';
+    rid: 'ri.Isic4390Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PileDrivingRecord = {
+export const Isic4390Receipt = {
   type: 'object',
-  apiName: 'PileDrivingRecord',
+  apiName: 'Isic4390Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PileDrivingRecord',
+    rid: 'ri.Isic4390Receipt',
   },
-} satisfies PileDrivingRecord & { internalDoNotUseMetadata: { rid: string } } as PileDrivingRecord;
+} satisfies Isic4390Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4390Receipt;

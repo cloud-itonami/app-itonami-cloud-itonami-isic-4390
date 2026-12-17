@@ -8,32 +8,38 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordPileDrivingVibration {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    drivingDate: {
-      displayName: 'DrivingDate';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,29 +53,35 @@ export namespace recordPileDrivingVibration {
       nullable: false;
       type: 'string';
     };
-    maxVibrationMmPerSec: {
-      displayName: 'MaxVibrationMmPerSec';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    neighboringStructureId: {
-      displayName: 'NeighboringStructureId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    occupantDisturbanceReported: {
-      displayName: 'OccupantDisturbanceReported';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    pileCount: {
-      displayName: 'PileCount';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,111 +95,108 @@ export namespace recordPileDrivingVibration {
       nullable: false;
       type: 'string';
     };
-    vibrationExceededThreshold: {
-      displayName: 'VibrationExceededThreshold';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Log pile driving activity with ground-borne vibration measurements and neighboring-structure impact data.
+   * Record a verified crosswalk edge from ISIC-4390.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly drivingDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly maxVibrationMmPerSec: ActionParam.PrimitiveType<'double'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly neighboringStructureId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occupantDisturbanceReported?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pileCount: ActionParam.PrimitiveType<'integer'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vibrationExceededThreshold?: ActionParam.PrimitiveType<'boolean'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log pile driving activity with ground-borne vibration measurements and neighboring-structure impact data.
+     * Record a verified crosswalk edge from ISIC-4390.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordPileDrivingVibration.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordPileDrivingVibration.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Log pile driving activity with ground-borne vibration measurements and neighboring-structure impact data.
+ * Record a verified crosswalk edge from ISIC-4390.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [drivingDate]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} maxVibrationMmPerSec
- * @param {ActionParam.PrimitiveType<"string">} neighboringStructureId
- * @param {ActionParam.PrimitiveType<"boolean">} [occupantDisturbanceReported]
- * @param {ActionParam.PrimitiveType<"integer">} pileCount
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [vibrationExceededThreshold]
  */
-export interface recordPileDrivingVibration extends ActionDefinition<recordPileDrivingVibration.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordPileDrivingVibration';
-    description: 'Log pile driving activity with ground-borne vibration measurements and neighboring-structure impact data.';
-    displayName: 'Record Pile Driving Vibration';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISIC-4390.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      PileDrivingRecord: {
+      Isic4390CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordPileDrivingVibration.ParamsDefinition;
-    rid: 'ri.action.record-pile-driving-vibration';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-pile-driving-vibration';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: recordPileDrivingVibration.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'recordPileDrivingVibration';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'record-pile-driving-vibration';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordPileDrivingVibration: recordPileDrivingVibration = {
-  apiName: 'recordPileDrivingVibration',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'record-pile-driving-vibration',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SpecializedTradeProject } from './SpecializedTradeProject.js';
+import type { Isic4390ConceptNode } from './Isic4390ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TradeAdvisorProposal {
+export namespace Isic4390CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApprovalStatus'
-    | 'proposalType'
-    | 'proposedAction'
-    | 'riskAssessment'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingProject: $SingleLinkAccessor<SpecializedTradeProject>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic4390ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace TradeAdvisorProposal {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace TradeAdvisorProposal {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApprovalStatus'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApprovalStatus: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAction'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedAction: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskAssessment'
+     *   display name: 'TargetConceptCode'
      */
-    readonly riskAssessment: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace TradeAdvisorProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TradeAdvisorProposal, TradeAdvisorProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4390CrosswalkEdge, Isic4390CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradeAdvisorProposal.Props = keyof TradeAdvisorProposal.Props,
-  > = $Osdk.Instance<TradeAdvisorProposal, OPTIONS, K>;
+    K extends keyof Isic4390CrosswalkEdge.Props = keyof Isic4390CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic4390CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradeAdvisorProposal.Props = keyof TradeAdvisorProposal.Props,
+    K extends keyof Isic4390CrosswalkEdge.Props = keyof Isic4390CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TradeAdvisorProposal extends $ObjectTypeDefinition {
+export interface Isic4390CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TradeAdvisorProposal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4390CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TradeAdvisorProposal.ObjectSet;
-    props: TradeAdvisorProposal.Props;
-    linksType: TradeAdvisorProposal.Links;
-    strictProps: TradeAdvisorProposal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TradeAdvisorProposal';
-    description: 'An LLM-generated proposal-only artifact from the Specialized Trade Advisor, containing proposed scheduling, flagging, or logging actions for governor review.';
-    displayName: 'Trade Advisor Proposal';
+    objectSet: Isic4390CrosswalkEdge.ObjectSet;
+    props: Isic4390CrosswalkEdge.Props;
+    linksType: Isic4390CrosswalkEdge.Links;
+    strictProps: Isic4390CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic4390CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-4390 concepts to external registries.';
+    displayName: 'ISIC-4390 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface TradeAdvisorProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingProject: $ObjectMetadata.Link<SpecializedTradeProject, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic4390ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface TradeAdvisorProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface TradeAdvisorProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApprovalStatus'
+       *   display name: 'MappingRelation'
        */
-      governorApprovalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalType'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAction'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedAction: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskAssessment'
+       *   display name: 'TargetConceptCode'
        */
-      riskAssessment: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface TradeAdvisorProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TradeAdvisorProposal';
+    rid: 'ri.Isic4390CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TradeAdvisorProposal = {
+export const Isic4390CrosswalkEdge = {
   type: 'object',
-  apiName: 'TradeAdvisorProposal',
+  apiName: 'Isic4390CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TradeAdvisorProposal',
+    rid: 'ri.Isic4390CrosswalkEdge',
   },
-} satisfies TradeAdvisorProposal & { internalDoNotUseMetadata: { rid: string } } as TradeAdvisorProposal;
+} satisfies Isic4390CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic4390CrosswalkEdge;
